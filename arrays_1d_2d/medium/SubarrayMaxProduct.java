@@ -4,28 +4,27 @@ public class SubarrayMaxProduct {
 
     public static int findMax(int[] arr)
     {
+        int size = arr.length;
+        int prefix = 1;
+        int suffix = 1;
         int max = Integer.MIN_VALUE;
-        int currMax = arr[0];
-        int currMin = arr[0];
 
-        for(int i = 1; i < arr.length; i++)
+        for(int i = 0, j = size - 1; i < size && j >=0; i++, j--)
         {
-            if(arr[i] < 0)
-            {
-                int temp = currMax;
-                currMax = currMin;
-                currMin = temp;
-            }
+            if(arr[i] == 0) prefix = 1;
+            if(arr[j] == 0) suffix = 1;
 
-            currMax = Math.max(arr[i] ,currMax * arr[i]);
+            prefix *= arr[i];
 
-            currMin = Math.min(arr[i], currMin * arr[i]); 
+            max = Math.max(max, prefix);
 
-            max = Math.max(max, currMax);
+            suffix *= arr[j];
 
+            max = Math.max(max, suffix);
         }
 
-        return Math.max(max, arr[0]);
+        return max;
+
     }
     
     public static void main(String[] args) {
